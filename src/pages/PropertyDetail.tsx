@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { fetchPropertyById } from '../services/api'
 import type { Property } from '../types'
+import ImageLightbox from '../components/ImageLightbox'
 import './PropertyDetail.css'
 
 function formatPrice(price: number, currency = 'AED'): string {
@@ -19,6 +20,7 @@ export default function PropertyDetail() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
 
   useEffect(() => {
     if (!id) return
@@ -57,7 +59,14 @@ export default function PropertyDetail() {
 
       <div className="property-detail-gallery">
         {mainImage ? (
-          <img src={mainImage} alt={property.title} />
+          <button
+            type="button"
+            className="property-detail-main-image-btn"
+            onClick={() => images.length > 0 && setLightboxOpen(true)}
+            aria-label="View full screen"
+          >
+            <img src={mainImage} alt={property.title} />
+          </button>
         ) : (
           <div className="property-detail-placeholder">No image</div>
         )}
@@ -68,7 +77,7 @@ export default function PropertyDetail() {
                 key={i}
                 type="button"
                 className={`property-detail-thumb ${i === selectedImageIndex ? 'active' : ''}`}
-                onClick={() => setSelectedImageIndex(i)}
+                onClick={() => { setSelectedImageIndex(i); setLightboxOpen(true) }}
                 aria-label={`View image ${i + 1}`}
               >
                 <img src={src} alt="" />
@@ -77,6 +86,15 @@ export default function PropertyDetail() {
           </div>
         )}
       </div>
+      {lightboxOpen && images.length > 0 && (
+        <ImageLightbox
+          images={images}
+          currentIndex={selectedImageIndex}
+          onClose={() => setLightboxOpen(false)}
+          onIndexChange={setSelectedImageIndex}
+          alt={property.title}
+        />
+      )}
 
       <div className="property-detail-content">
         <div className="property-detail-header">

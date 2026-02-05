@@ -6,6 +6,7 @@ export interface Property {
   price: number
   currency?: string
   type?: string // e.g. villa, apartment, land
+  listingType?: 'sale' | 'rent' // sale or rent
   bedrooms?: number
   bedroomsLabel?: string // e.g. "Studio" when bedrooms is not numeric
   bathrooms?: number

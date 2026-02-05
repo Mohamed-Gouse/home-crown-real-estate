@@ -17,7 +17,16 @@
   margin-bottom: 2rem;
 }
 
-.property-detail-gallery > img {
+.property-detail-main-image-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.property-detail-main-image-btn img {
   display: block;
   width: 100%;
   aspect-ratio: 21 / 9;

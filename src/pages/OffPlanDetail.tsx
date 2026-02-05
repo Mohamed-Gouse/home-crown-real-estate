@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { fetchOffPlanById } from '../services/api'
 import type { OffPlan } from '../types'
+import ImageLightbox from '../components/ImageLightbox'
 import './OffPlanDetail.css'
 
 function formatPrice(price: number, currency = 'AED'): string {
@@ -19,6 +20,7 @@ export default function OffPlanDetail() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
 
   useEffect(() => {
     if (!id) return
@@ -55,7 +57,14 @@ export default function OffPlanDetail() {
 
       <div className="offplan-detail-gallery">
         {mainImage ? (
-          <img src={mainImage} alt={item.name} />
+          <button
+            type="button"
+            className="offplan-detail-main-image-btn"
+            onClick={() => images.length > 0 && setLightboxOpen(true)}
+            aria-label="View full screen"
+          >
+            <img src={mainImage} alt={item.name} />
+          </button>
         ) : (
           <div className="offplan-detail-placeholder">No image</div>
         )}
@@ -66,7 +75,7 @@ export default function OffPlanDetail() {
                 key={i}
                 type="button"
                 className={`offplan-detail-thumb ${i === selectedImageIndex ? 'active' : ''}`}
-                onClick={() => setSelectedImageIndex(i)}
+                onClick={() => { setSelectedImageIndex(i); setLightboxOpen(true) }}
                 aria-label={`View image ${i + 1}`}
               >
                 <img src={src} alt="" />
@@ -75,6 +84,15 @@ export default function OffPlanDetail() {
           </div>
         )}
       </div>
+      {lightboxOpen && images.length > 0 && (
+        <ImageLightbox
+          images={images}
+          currentIndex={selectedImageIndex}
+          onClose={() => setLightboxOpen(false)}
+          onIndexChange={setSelectedImageIndex}
+          alt={item.name}
+        />
+      )}
 
       <div className="offplan-detail-content">
         <h1 className="offplan-detail-title">{item.name}</h1>

@@ -18,7 +18,7 @@ export default function Home() {
     setLoading(true)
     setError(null)
     Promise.all([
-      fetchProperties({ limit: 6 }).catch((e) => e),
+      fetchProperties().catch((e) => e),
       fetchOffPlan({ limit: 3 }).catch((e) => e),
     ]).then(([propsRes, offPlanRes]) => {
       if (cancelled) return
@@ -26,7 +26,7 @@ export default function Home() {
         setError(propsRes.message)
         setFeaturedProperties([])
       } else {
-        setFeaturedProperties(propsRes)
+        setFeaturedProperties(propsRes.slice(0, 6))
       }
       if (offPlanRes instanceof Error) {
         setOffPlanItems([])

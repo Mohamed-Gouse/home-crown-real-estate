@@ -40,7 +40,7 @@ export default function Contact() {
             <dt>Address</dt>
             <dd>Office 0151, 4th Floor, Rasis Business Tower, Al Barsha 1, Dubai</dd>
             <dt>Email</dt>
-            <dd><a href="mailto:info@homecrown.ae">info@homecrown.ae</a></dd>
+            <dd><a href="mailto:info@homecrownre.ae">info@homecrownre.ae</a></dd>
             <dt>Phone</dt>
             <dd><a href="tel:+971523298066">+971 52 329 8066</a></dd>
           </dl>

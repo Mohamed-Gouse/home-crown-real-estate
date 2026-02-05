@@ -59,6 +59,9 @@ export function normalizeProperty(raw: Raw): Property {
     description = description.replace(/\bWOW\s+Properties\b/gi, 'Home Crown')
   }
 
+  const listingTypeRaw = toStr(raw.listing_type ?? raw.listingType).toLowerCase()
+  const listingType = listingTypeRaw === 'rent' ? 'rent' : listingTypeRaw === 'sale' ? 'sale' : undefined
+
   return {
     id: toStr(raw.id ?? raw.slug),
     title: toStr(raw.title),
@@ -67,6 +70,7 @@ export function normalizeProperty(raw: Raw): Property {
     price: toNum(raw.price) ?? 0,
     currency: toStr(raw.currency || 'AED'),
     type: typeTitle || undefined,
+    listingType: listingType ?? undefined,
     bedrooms: bedroomsNum ?? undefined,
     bedroomsLabel: bedroomsLabel || undefined,
     bathrooms: toNum(raw.bathrooms),

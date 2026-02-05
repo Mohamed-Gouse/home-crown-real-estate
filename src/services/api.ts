@@ -31,22 +31,12 @@ async function fetchApi<T>(url: string, options?: RequestInit): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export async function fetchProperties(params?: {
-  page?: number
-  limit?: number
-  type?: string
-  minPrice?: number
-  maxPrice?: number
-}): Promise<Property[]> {
+/** Fetches all properties from API (no server-side filter/pagination). Filter, sort, and paginate client-side. */
+export async function fetchProperties(): Promise<Property[]> {
   const fullUrl = toAbsoluteUrl(getPropertiesUrl())
   const url = new URL(fullUrl)
-  if (params?.page != null) url.searchParams.set('page', String(params.page))
-  if (params?.limit != null) url.searchParams.set('limit', String(params.limit))
-  if (params?.type) url.searchParams.set('type', params.type)
-  if (params?.minPrice != null) url.searchParams.set('minPrice', String(params.minPrice))
-  if (params?.maxPrice != null) url.searchParams.set('maxPrice', String(params.maxPrice))
   const data = await fetchApi<ApiListResponse<Record<string, unknown>> | Record<string, unknown>[]>(url.toString())
-  const list = Array.isArray(data) ? data : data.data ?? []
+  const list = Array.isArray(data) ? data : (data as ApiListResponse<Record<string, unknown>>).data ?? []
   return list.map((item) => normalizeProperty(item as Record<string, unknown>))
 }
 
