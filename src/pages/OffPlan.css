@@ -1,0 +1,15 @@
+.offplan-page .page-subtitle {
+  margin-bottom: 0;
+}
+
+.offplan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
