@@ -42,7 +42,7 @@ export default function Contact() {
             <dt>Email</dt>
             <dd><a href="mailto:info@homecrown.ae">info@homecrown.ae</a></dd>
             <dt>Phone</dt>
-            <dd><a href="tel:+971500000000">+971 50 000 0000</a></dd>
+            <dd><a href="tel:+971523298066">+971 52 329 8066</a></dd>
           </dl>
         </div>
 
@@ -84,7 +84,7 @@ export default function Contact() {
               type="tel"
               value={formData.phone}
               onChange={handleChange}
-              placeholder="+971 50 000 0000"
+              placeholder="+971 XX XXX XXXX"
             />
           </div>
           <div className="form-group">

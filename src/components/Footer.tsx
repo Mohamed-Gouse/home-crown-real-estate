@@ -9,7 +9,8 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
-            Home Crown <span>Real Estate</span>
+            <img src="/Home Crown.png" alt="Home Crown Real Estate" className="footer-logo-img" />
+            <span className="footer-logo-text">Home Crown <span>Real Estate</span></span>
           </Link>
           <p className="footer-tagline">
             Your trusted partner for premium properties and off-plan developments.

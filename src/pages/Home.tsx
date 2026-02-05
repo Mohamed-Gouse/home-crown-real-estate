@@ -91,7 +91,7 @@ export default function Home() {
         )}
       </section>
 
-      <section className="section section-alt">
+      <section className="section section-alt section-offplan">
         <h2 className="section-title">Off-Plan Developments</h2>
         <p className="section-subtitle">
           New projects from leading developers. Invest early and secure the best units.
